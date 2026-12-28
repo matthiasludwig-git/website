@@ -40,8 +40,9 @@
   <label class="englisch-wahl" for="nl-en"><input type="checkbox" id="nl-en" name="REGION[]" value="English Shows"> <span>English Shows</span></label>
   <input class="falle" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" id="nl-sprache" value="de"><input type="hidden" name="html_type" value="simple">
   <button class="knopf" type="submit">Abonnieren</button>
-  <p class="meldung" role="status" hidden>Vorschau: Im Entwurf wird nichts versendet. Anmeldungen gehen erst auf der fertigen Website.</p>
+  <p class="meldung" id="nl-fehler" role="alert" hidden>Das hat gerade nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.</p>
  </form>
+ <div class="nl-fertig" id="nl-fertig" tabindex="-1" hidden><h3>Fast geschafft!</h3><p>Schau in dein Postfach und klick auf den Button in der Mail. Nichts da? Dann schau auch im Spam-Ordner nach.</p></div>
 </div></section>
 
 <section class="sek" id="termine" aria-labelledby="t-h"><div class="wrap">
@@ -127,7 +128,9 @@ const EN={
  "Sachsen-Anhalt": "Saxony-Anhalt",
  "Thüringen": "Thuringia",
  "Abonnieren": "Subscribe",
- "Vorschau: Im Entwurf wird nichts versendet. Anmeldungen gehen erst auf der fertigen Website.": "Preview: this draft doesn't send anything. Sign-ups only work on the finished website.",
+ "Das hat gerade nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.": "That didn't work just now. Please check your email address and try again.",
+ "Fast geschafft!": "Almost there!",
+ "Schau in dein Postfach und klick auf den Button in der Mail. Nichts da? Dann schau auch im Spam-Ordner nach.": "Check your inbox and click the button in the email. Nothing there? Have a look in your spam folder too.",
  "Spielbudenplatz 21-22, 20359 Hamburg. Nicht verwechseln mit Schmidts Tivoli oder Schmidt Theater, das Schmidtchen ist direkt daneben.": "Spielbudenplatz 21-22, 20359 Hamburg. Not to be confused with Schmidts Tivoli or Schmidt Theater, the Schmidtchen is right next door.",
  "Stand-up-Solo auf Englisch": "Stand-up solo in English",
  "Ort und Uhrzeit folgen": "Venue and time to be announced",
@@ -151,9 +154,17 @@ const EN={
 };
 let lang='de';
 const t=s=>lang==='en'?EN[s]||s.replace(/^(\d\d:\d\d) Uhr/,'$1'):s;
-// Anmeldung geht an Brevo. Im Entwurf auf claude.ai wird nichts versendet
-const vorschau=!location.hostname||/claude/.test(location.hostname);
-$('nl-form').addEventListener('submit',e=>{if(!vorschau)return;e.preventDefault();e.currentTarget.querySelector('.meldung').hidden=false});
+// Anmeldung geht im Hintergrund an Brevo, die Antwort erscheint hier auf der Seite
+$('nl-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=e.currentTarget,knopf=f.querySelector('[type=submit]');
+ $('nl-fehler').hidden=true;knopf.disabled=true;
+ let ok=false;
+ try{ok=(await(await fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))})).json()).success===true}catch{}
+ knopf.disabled=false;
+ if(!ok){$('nl-fehler').hidden=false;return}
+ f.hidden=true;$('nl-fertig').hidden=false;$('nl-fertig').focus();
+});
 
 const laender=[...document.querySelectorAll('.chip input')];
 const wahl=()=>{const w=laender.filter(l=>l.checked).map(l=>t(l.value));$('nl-wahl').textContent=w.length?w.join(', '):t('ganz Deutschland')};
