@@ -35,7 +35,7 @@
  <form class="nl-form" id="nl-form" method="post" action="https://01e1861d.sibforms.com/serve/MUIFALpQuJZq5KSu5TLn8GhTRRoHRaB4ctvaQWwrX4o9rTIVtIvbtetaLxwj1DUd89CfsXi8te42twjEPZYZ4dUDu-qzuTcrVRBQiLHW3KpBYghICZGK_uKEy-mY8sQ2iaOCt-QoJLVj3wiUbrT7s415Ca76r3V--EpjvompeOG1P7isTaJGtt3rLMDNwSBSubhrpB8PvJYtQ0iSOw==">
   <div class="feld breit"><label for="nl-mail">E-Mail-Adresse</label><input id="nl-mail" name="EMAIL" type="email" required placeholder="name@beispiel.de" autocomplete="email"></div>
   <div class="feld"><label for="nl-stadt">Deine Stadt (optional)</label><input id="nl-stadt" name="STADT" maxlength="200" type="text" autocomplete="address-level2"></div>
-  <details class="regionen" id="nl-regionen"><summary>Termine aus: <b id="nl-wahl">ganz Deutschland</b></summary>
+  <details class="regionen" id="nl-regionen"><summary>Auswahl: <b id="nl-wahl">ganz Deutschland, inkl. English Shows</b></summary>
    <fieldset><legend>Nur bestimmte Bundesländer? Dann hier auswählen.</legend><label class="chip" for="land-0"><input type="checkbox" id="land-0" name="REGION[]" value="Baden-Württemberg"><span>Baden-Württemberg</span></label><label class="chip" for="land-1"><input type="checkbox" id="land-1" name="REGION[]" value="Bayern"><span>Bayern</span></label><label class="chip" for="land-2"><input type="checkbox" id="land-2" name="REGION[]" value="Berlin"><span>Berlin</span></label><label class="chip" for="land-3"><input type="checkbox" id="land-3" name="REGION[]" value="Brandenburg"><span>Brandenburg</span></label><label class="chip" for="land-4"><input type="checkbox" id="land-4" name="REGION[]" value="Bremen"><span>Bremen</span></label><label class="chip" for="land-5"><input type="checkbox" id="land-5" name="REGION[]" value="Hamburg"><span>Hamburg</span></label><label class="chip" for="land-6"><input type="checkbox" id="land-6" name="REGION[]" value="Hessen"><span>Hessen</span></label><label class="chip" for="land-7"><input type="checkbox" id="land-7" name="REGION[]" value="Mecklenburg-Vorpommern"><span>Mecklenburg-Vorpommern</span></label><label class="chip" for="land-8"><input type="checkbox" id="land-8" name="REGION[]" value="Niedersachsen"><span>Niedersachsen</span></label><label class="chip" for="land-9"><input type="checkbox" id="land-9" name="REGION[]" value="Nordrhein-Westfalen"><span>Nordrhein-Westfalen</span></label><label class="chip" for="land-10"><input type="checkbox" id="land-10" name="REGION[]" value="Rheinland-Pfalz"><span>Rheinland-Pfalz</span></label><label class="chip" for="land-11"><input type="checkbox" id="land-11" name="REGION[]" value="Saarland"><span>Saarland</span></label><label class="chip" for="land-12"><input type="checkbox" id="land-12" name="REGION[]" value="Sachsen"><span>Sachsen</span></label><label class="chip" for="land-13"><input type="checkbox" id="land-13" name="REGION[]" value="Sachsen-Anhalt"><span>Sachsen-Anhalt</span></label><label class="chip" for="land-14"><input type="checkbox" id="land-14" name="REGION[]" value="Schleswig-Holstein"><span>Schleswig-Holstein</span></label><label class="chip" for="land-15"><input type="checkbox" id="land-15" name="REGION[]" value="Thüringen"><span>Thüringen</span></label></fieldset></details>
   <label class="englisch-wahl" for="nl-en"><input type="checkbox" id="nl-en" name="REGION[]" value="English Shows"> <span>English Shows</span></label>
   <input class="falle" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" id="nl-sprache" value="de"><input type="hidden" name="html_type" value="simple">
@@ -115,8 +115,9 @@ const EN={
  "E-Mail-Adresse": "Email address",
  "name@beispiel.de": "name@example.com",
  "Deine Stadt (optional)": "Your city (optional)",
- "Termine aus:": "Dates in:",
- "ganz Deutschland": "all of Germany",
+ "Auswahl:": "Your selection:",
+ "ganz Deutschland, inkl. English Shows": "all of Germany, incl. English Shows",
+ "nur English Shows": "English Shows only",
  "Nur bestimmte Bundesländer? Dann hier auswählen.": "Only certain states? Pick them here.",
  "Bayern": "Bavaria",
  "Hessen": "Hesse",
@@ -167,8 +168,10 @@ $('nl-form').addEventListener('submit',async e=>{
 });
 
 const laender=[...document.querySelectorAll('.chip input')];
-const wahl=()=>{const w=laender.filter(l=>l.checked).map(l=>t(l.value));$('nl-wahl').textContent=w.length?w.join(', '):t('ganz Deutschland')};
-$('nl-regionen').addEventListener('change',wahl);
+// Ohne Auswahl gibt es alles inklusive English Shows, sonst genau das Angeklickte
+const wahl=()=>{const w=laender.filter(l=>l.checked).map(l=>t(l.value)).join(', '),en=$('nl-en').checked;
+ $('nl-wahl').textContent=w?w+(en?' + English Shows':''):t(en?'nur English Shows':'ganz Deutschland, inkl. English Shows')};
+$('nl-form').addEventListener('change',wahl);
 
 // Vergangene Termine fallen automatisch raus
 const d=new Date(),z=n=>String(n).padStart(2,'0'),heute=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
