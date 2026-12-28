@@ -106,6 +106,10 @@ html[lang=en] .nur-en{display:block}
 .nl-form .knopf:hover{background:#fbf5e6;border-color:#fbf5e6;color:var(--tinte)}
 .newsletter :focus-visible,.dunkel :focus-visible,.fuss :focus-visible{outline-color:#fbf5e6}
 .meldung{flex-basis:100%;font-weight:600}
+.nl-form .knopf:disabled{opacity:.6;cursor:wait}
+.nl-fertig{outline:0;border:3px solid #fbf5e6;padding:clamp(24px,3vw,40px)}
+.nl-fertig h3{font-size:clamp(30px,3.6vw,50px);line-height:1.1;margin-bottom:12px}
+.nl-fertig p{font-size:20px;line-height:1.4;font-weight:500;max-width:44ch}
 @media(max-width:900px){.nl-grid{grid-template-columns:minmax(0,1fr)}.nl-form .knopf{flex:1 1 200px}}
 
 /* Termine */
@@ -182,3 +186,13 @@ html[lang=en] .zahl{font-size:clamp(36px,4.4vw,62px)}
 .credits{margin-top:24px;font-size:15px;color:#b3a892}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .falle{position:absolute;left:-9999px}
+
+/* Unterseiten: beide Sprachen stehen im HTML, eine ist sichtbar */
+html[lang=de] [data-s=en],html[lang=en] [data-s=de]{display:none}
+
+/* Dankeseite nach dem Bestätigen des Newsletters */
+.danke{min-height:62svh;display:grid;align-items:center}
+.danke .wrap{width:100%}
+.danke h1{font-size:clamp(42px,9vw,136px);padding-block:.2em .12em}
+.danke p{font-size:clamp(20px,1.8vw,24px);max-width:44ch;font-weight:500}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
