@@ -105,6 +105,8 @@ def setze_kopf(ziel, quelle, en):
 
 def englisch(de):
     kopf, rumpf = de.split('<body>', 1)
+    # Die englische Seite hat eigene Clips, ihr Platz wird erst nach dem Übersetzen gefüllt
+    rumpf = re.sub(r'<ul class="clips">.*?</ul>', '<ul class="clips"></ul>', rumpf, count=1, flags=re.S)
 
     def text(m):
         roh = m[1]
@@ -131,6 +133,7 @@ def englisch(de):
     kopf = kopf.replace('<html lang="de">', '<html lang="en">')
     kopf = re.sub(r'(<title>)(.*?)(</title>)', lambda m: m[1] + EN[m[2]] + m[3], kopf)
     kopf = re.sub(r'(<meta name="description" content=")(.*?)(">)', lambda m: m[1] + EN[m[2]] + m[3], kopf)
+    rumpf = rumpf.replace('<ul class="clips"></ul>', (W / 'werkzeuge/clips-en.html').read_text('utf-8').strip())
     seite = setze_kopf(kopf, de, True) + '<body>' + rumpf
     return re.sub(r'\b(src|srcset|href)="(img/|fonts/|style\.css|mail\.js|seite\.js|impressum|datenschutz)', r'\1="../\2', seite)
 

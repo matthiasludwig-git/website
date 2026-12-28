@@ -6,6 +6,7 @@ Statische Seite. GitHub Pages veröffentlicht den Branch `main`, jede Änderung 
 - `en/index.html`, `sitemap.xml`: **nicht von Hand ändern**, sie entstehen aus `index.html`
 - `werkzeuge/bauen.py`: nach jeder Änderung an `index.html` ausführen (`python3 werkzeuge/bauen.py`)
 - `werkzeuge/englisch.json`: Übersetzungen, links Deutsch, rechts Englisch
+- `werkzeuge/clips-en.html`: Clips der englischen Seite, die deutschen stehen in `index.html`
 - `seite.js`: Skript beider Startseiten (Newsletter, vergangene Termine, Sprachwahl)
 - `404.html`, `robots.txt`: wirken erst auf der eigenen Domain
 - `newsletter-danke.html`: Seite nach dem Bestätigen des Newsletters, in Brevo als Weiterleitung eingetragen
