@@ -20,7 +20,7 @@ GLEICH = {'Matthias Ludwig', 'Matthias', 'Ludwig', 'Clips', 'Newsletter', 'Engli
           'Der Kulturlotse', ', Björn Harwarth', 'DE', 'EN', 'Deutsch', 'Read this page in English', 'Amorbach', 'Zehntscheuer',
           'Obernburg', 'Kleinkunstbühne Kochsmühle', 'Mönchengladbach', 'Komische Nacht', 'Baden-Württemberg', 'Berlin',
           'Brandenburg', 'Bremen', 'Saarland', 'Schleswig-Holstein',
-          'All shows are in German unless marked English.', 'These clips are in German.'}
+          'All shows are in German unless marked English.'}
 fehlt = []
 
 
@@ -105,6 +105,9 @@ def setze_kopf(ziel, quelle, en):
 
 def englisch(de):
     kopf, rumpf = de.split('<body>', 1)
+    # Die englischen Clips stehen auf Instagram, nicht auf YouTube
+    rumpf, n = re.subn(r'<a class="textlink"[^>]*>Alle Clips auf YouTube</a>', '<a class="textlink" href="https://www.instagram.com/matthiasludwigcomedy" rel="noopener" target="_blank">Mehr Clips auf Instagram</a>', rumpf)
+    assert n == 1, 'Link über den Clips nicht gefunden'
     # Die englische Seite hat eigene Clips, ihr Platz wird erst nach dem Übersetzen gefüllt
     rumpf = re.sub(r'<ul class="clips">.*?</ul>', '<ul class="clips"></ul>', rumpf, count=1, flags=re.S)
 

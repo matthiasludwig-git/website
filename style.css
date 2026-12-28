@@ -159,9 +159,10 @@ html[lang=en] .zahl{font-size:clamp(36px,4.4vw,62px)}
 .soc a{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:21px;text-decoration:none}
 .soc a:hover{text-decoration:underline;text-decoration-color:var(--rot);text-decoration-thickness:3px;text-underline-offset:6px}
 .soc svg{width:26px;height:26px}
-.clips.vier{grid-template-columns:repeat(4,minmax(0,250px))}
-@media(max-width:1000px){.clips:not(.vier){grid-template-columns:repeat(3,minmax(0,250px))}}
-@media(max-width:600px){.clips,.clips.vier,.clips:not(.vier){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+/* bis zu vier Clips, linksbündig */
+.clips.wenige{grid-template-columns:repeat(4,minmax(0,250px));justify-content:start;column-gap:40px}
+@media(max-width:1000px){.clips:not(.wenige){grid-template-columns:repeat(3,minmax(0,250px))}}
+@media(max-width:600px){.clips,.clips.wenige,.clips:not(.wenige){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 
 /* Über */
 .ueber{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:stretch}
