@@ -39,6 +39,7 @@
    <fieldset><legend>Nur bestimmte Bundesländer? Dann hier auswählen.</legend><label class="chip" for="land-0"><input type="checkbox" id="land-0" name="REGION[]" value="Baden-Württemberg"><span>Baden-Württemberg</span></label><label class="chip" for="land-1"><input type="checkbox" id="land-1" name="REGION[]" value="Bayern"><span>Bayern</span></label><label class="chip" for="land-2"><input type="checkbox" id="land-2" name="REGION[]" value="Berlin"><span>Berlin</span></label><label class="chip" for="land-3"><input type="checkbox" id="land-3" name="REGION[]" value="Brandenburg"><span>Brandenburg</span></label><label class="chip" for="land-4"><input type="checkbox" id="land-4" name="REGION[]" value="Bremen"><span>Bremen</span></label><label class="chip" for="land-5"><input type="checkbox" id="land-5" name="REGION[]" value="Hamburg"><span>Hamburg</span></label><label class="chip" for="land-6"><input type="checkbox" id="land-6" name="REGION[]" value="Hessen"><span>Hessen</span></label><label class="chip" for="land-7"><input type="checkbox" id="land-7" name="REGION[]" value="Mecklenburg-Vorpommern"><span>Mecklenburg-Vorpommern</span></label><label class="chip" for="land-8"><input type="checkbox" id="land-8" name="REGION[]" value="Niedersachsen"><span>Niedersachsen</span></label><label class="chip" for="land-9"><input type="checkbox" id="land-9" name="REGION[]" value="Nordrhein-Westfalen"><span>Nordrhein-Westfalen</span></label><label class="chip" for="land-10"><input type="checkbox" id="land-10" name="REGION[]" value="Rheinland-Pfalz"><span>Rheinland-Pfalz</span></label><label class="chip" for="land-11"><input type="checkbox" id="land-11" name="REGION[]" value="Saarland"><span>Saarland</span></label><label class="chip" for="land-12"><input type="checkbox" id="land-12" name="REGION[]" value="Sachsen"><span>Sachsen</span></label><label class="chip" for="land-13"><input type="checkbox" id="land-13" name="REGION[]" value="Sachsen-Anhalt"><span>Sachsen-Anhalt</span></label><label class="chip" for="land-14"><input type="checkbox" id="land-14" name="REGION[]" value="Schleswig-Holstein"><span>Schleswig-Holstein</span></label><label class="chip" for="land-15"><input type="checkbox" id="land-15" name="REGION[]" value="Thüringen"><span>Thüringen</span></label></fieldset></details>
   <label class="englisch-wahl" for="nl-en"><input type="checkbox" id="nl-en" name="REGION[]" value="English Shows"> <span>English Shows</span></label>
   <input class="falle" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" id="nl-sprache" value="de"><input type="hidden" name="html_type" value="simple">
+  <p class="nl-hinweis"><span>Abmelden geht jederzeit. Mehr dazu unter</span> <a class="recht-link" href="datenschutz.html">Datenschutz</a>.</p>
   <button class="knopf" type="submit">Abonnieren</button>
   <p class="meldung" id="nl-fehler" role="alert" hidden>Das hat gerade nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.</p>
  </form>
@@ -92,8 +93,8 @@
 </section>
 </main>
 <footer class="fuss"><div class="wrap">
- <div class="fuss-grid"><p class="marke">Matthias Ludwig</p><ul><li><a href="#termine">Termine</a></li><li><a href="#clips">Clips</a></li><li><a href="#ueber">Info</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.filmmakers.eu/de/actors/matthias-ludwig" rel="noopener" target="_blank">Schauspieler</a></li></ul><ul><li><a href="#top">Impressum</a></li><li><a href="#top">Datenschutz</a></li></ul></div>
- <p class="credits">Fotos: Bastian Kempf</p>
+ <div class="fuss-grid"><p class="marke">Matthias Ludwig</p><ul><li><a href="#termine">Termine</a></li><li><a href="#clips">Clips</a></li><li><a href="#ueber">Info</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.filmmakers.eu/de/actors/matthias-ludwig" rel="noopener" target="_blank">Schauspieler</a></li></ul><ul><li><a class="recht-link" href="impressum.html">Impressum</a></li><li><a class="recht-link" href="datenschutz.html">Datenschutz</a></li></ul></div>
+ <p class="credits">Fotos: Bastian Kempf, Anna Zaremba</p>
 </div></footer>
 <script>
 {
@@ -128,6 +129,7 @@ const EN={
  "Sachsen": "Saxony",
  "Sachsen-Anhalt": "Saxony-Anhalt",
  "Thüringen": "Thuringia",
+ "Abmelden geht jederzeit. Mehr dazu unter": "Unsubscribe any time. Read more under",
  "Abonnieren": "Subscribe",
  "Das hat gerade nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.": "That didn't work just now. Please check your email address and try again.",
  "Fast geschafft!": "Almost there!",
@@ -151,7 +153,7 @@ const EN={
  "Profil als Schauspieler": "Actor profile",
  "Impressum": "Legal notice",
  "Datenschutz": "Privacy",
- "Fotos: Bastian Kempf": "Photos: Bastian Kempf",
+ "Fotos: Bastian Kempf, Anna Zaremba": "Photos: Bastian Kempf, Anna Zaremba",
 };
 let lang='de';
 const t=s=>lang==='en'?EN[s]||s.replace(/^(\d\d:\d\d) Uhr/,'$1'):s;
@@ -213,6 +215,7 @@ const sprache=l=>{
  document.querySelectorAll('.termin').forEach(li=>{const [,m,da]=li.dataset.datum.split('-');li.querySelector('.zahl').textContent=l==='en'?monat(li.dataset.datum,'short'):da+'.'+m+'.'});
  insta.forEach(a=>a.href='https://www.instagram.com/'+(l==='en'?'matthiasludwigcomedy':'matthias_ludwig'));
  for(const k of ['de','en'])$('lang-'+k).setAttribute('aria-pressed',k===l);
+ document.querySelectorAll('.recht-link').forEach(a=>a.hash=l==='en'?'english':'deutsch');
  wahl();zeig();
 };
 const merke=l=>{try{localStorage.setItem('sprache',l)}catch{}};
