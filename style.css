@@ -90,7 +90,7 @@ html[lang=en] .nur-en{display:block}
 .newsletter h2{font-size:clamp(40px,5vw,72px)}
 .nl-text{font-size:20px;line-height:1.4;font-weight:500;max-width:32ch}
 .nl-form{display:flex;flex-wrap:wrap;gap:16px 12px;align-items:end}
-.feld{flex:1 1 180px}.breit{flex:1.6 1 260px}
+.feld{flex:1 1 180px}.breit{flex:1.6 1 260px}.feld.ganz{flex-basis:100%}
 .feld label{display:block;font-weight:600;margin-bottom:4px}
 .feld input{width:100%;min-height:54px;padding:0 16px;font:400 18px var(--text);border:0;background:#fbf5e6;color:var(--tinte);border-radius:0}
 .nl-form input::placeholder{color:var(--grau)}
