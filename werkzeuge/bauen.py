@@ -15,7 +15,7 @@ URL = 'https://matthias-ludwig.de/'
 EN = json.loads((W / 'werkzeuge/englisch.json').read_text('utf-8'))
 MONATE = 'January February March April May June July August September October November December'.split()
 # Eigennamen und Texte, die auf Englisch gleich bleiben
-GLEICH = {'Matthias Ludwig', 'Matthias', 'Ludwig', 'Clips', 'Newsletter', 'English Shows', 'Solo', 'Mix Shows', 'Tickets', 'Hamburg',
+GLEICH = {'Comedian', 'Speaker', 'Matthias Ludwig', 'Matthias', 'Ludwig', 'Clips', 'Newsletter', 'English Shows', 'Solo', 'Mix Shows', 'Tickets', 'Hamburg',
           'Stuttgart', 'Marne', 'Kaarst', 'Darmstadt', 'English', 'Instagram', 'YouTube', 'TikTok', 'Booking', 'Management:',
           'Der Kulturlotse', ', Björn Harwarth', 'DE', 'EN', 'Deutsch', 'Read this page in English', 'Amorbach', 'Zehntscheuer',
           'Obernburg', 'Kleinkunstbühne Kochsmühle', 'Mönchengladbach', 'Komische Nacht', 'Baden-Württemberg', 'Berlin',
@@ -72,7 +72,7 @@ def kopfdaten(seite, en):
     if en:
         titel, text = EN[titel], EN[text]
     person = {'@type': 'Person', '@id': URL + '#person', 'name': 'Matthias Ludwig', 'url': URL,
-              'jobTitle': ['Comedian', 'Actor'] if en else ['Comedian', 'Schauspieler'], 'description': text,
+              'jobTitle': ['Comedian', 'Host', 'Speaker', 'Actor'] if en else ['Comedian', 'Moderator', 'Speaker', 'Schauspieler'], 'description': text,
               'image': URL + 'img/vorschau.jpg', 'knowsLanguage': ['de', 'en'],
               'sameAs': ['https://www.instagram.com/matthias_ludwig', 'https://www.instagram.com/matthiasludwigcomedy',
                          'https://www.youtube.com/@matthias_ludwig', 'https://www.tiktok.com/@matthias.ludwig',
