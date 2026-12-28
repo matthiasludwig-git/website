@@ -18,4 +18,3 @@ Statische Seite. GitHub Pages veröffentlicht den Branch `main`, jede Änderung 
 
 Neue deutsche Texte brauchen einen Eintrag in `werkzeuge/englisch.json` (Eigennamen in `GLEICH` in `bauen.py`), sonst bricht `bauen.py` ab. Vergangene Termine blendet die Seite selbst aus.
 
-Vor dem Umschalten auf die eigene Domain: `noindex` in `index.html`, `impressum.html` und `datenschutz.html` entfernen.
