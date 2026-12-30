@@ -42,16 +42,22 @@ h2{font-size:clamp(42px,7.4vw,104px);padding-block:.2em .12em;margin-top:-.2em}
 .sprache{display:flex;border:2px solid var(--tinte)}
 .sprache button,.sprache a{display:grid;place-items:center;min-width:44px;min-height:40px;border:0;background:none;color:var(--tinte);font:700 16px/1 var(--text);text-decoration:none;cursor:pointer}
 .sprache [aria-pressed=true],.sprache [aria-current=true]{background:var(--tinte);color:var(--papier)}
+/* Immer sichtbar, auch auf dem Handy neben dem Namen */
+.nl-knopf{display:grid;place-items:center;min-height:44px;padding:0 16px;background:var(--rot);color:#fbf5e6;font:700 17px/1 var(--text);text-decoration:none}
+.nl-knopf:hover{background:var(--tinte);color:var(--papier)}
 .nur-en{display:none;margin-bottom:18px;font-weight:500}
 html[lang=en] .nur-en{display:block}
-@media(max-width:900px){
+@media(max-width:1240px){.menusoc{display:none!important}}
+@media(max-width:1060px){
+ html{scroll-padding-top:122px}
  .kopf nav{order:3;margin:0}
+ .nl-knopf{margin-left:auto}
  .kopf{flex-wrap:wrap;padding-bottom:4px}
  .kopf nav{flex-basis:100%}
  .kopf ul{justify-content:space-between;gap:0 10px}
- .menusoc{display:none!important}
 }
-@media(max-width:480px){.kopf .marke{font-size:16px;letter-spacing:.14em}.kopf li a{font-size:16px;padding:10px 0}}
+@media(max-width:560px){.kopf{column-gap:10px}.kopf .marke{font-size:15px;line-height:1.15;letter-spacing:.14em;white-space:normal;width:min-content;padding-block:5px}.nl-knopf{padding:0 11px;font-size:16px}.kopf li a{font-size:16px;padding:10px 0}}
+@media(max-width:350px){.kopf{column-gap:6px}.kopf .marke{font-size:13px}.nl-knopf{padding:0 8px;font-size:15px}.kopf li a{font-size:15px}}
 
 /* Knöpfe */
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;background:var(--tinte);color:var(--papier);font:700 18px/1.1 var(--text);text-decoration:none;border:3px solid var(--tinte);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -62,7 +68,7 @@ html[lang=en] .nur-en{display:block}
 
 /* Hero: das Plakat. --b ist die Breite des Schriftblocks */
 .hero{position:relative;overflow:hidden;--b:min(42vw,640px)}
-.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:clamp(560px,calc(100svh - 70px),860px);padding-block:40px;max-width:1480px;margin:0 auto;padding-inline:var(--rand);pointer-events:none}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:clamp(500px,calc(100svh - 230px),860px);padding-block:40px;max-width:1480px;margin:0 auto;padding-inline:var(--rand);pointer-events:none}
 .hero-in>*{width:var(--b)}
 .hero-in a{pointer-events:auto}
 .hero h1 span{display:block;font-size:calc(var(--b)/5.68);line-height:.98}
